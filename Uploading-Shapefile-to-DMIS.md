@@ -50,12 +50,12 @@ _**Important:** Make a note the layer name – this will be entered into the dat
 [[/images/p8.png|PIC8]]
 
 
-# Part 2 - **DMIS Database**
+# Part 2 - **PostGIS DMIS Database**
 Following Part 1, the layer is now live in GeoServer, but the DMIS app doesn’t know about that yet. We need to add the layer to the DMIS PostGIS Database so it appears on the map interface.
 
 Two tables need to be altered. I have created a function which allows one query to update both of these and link them with the appropriate ID. _Note: There is no input for layer style as this is handled by QGIS back in Part 1._
 
-_**Remember: **The **geoserverlayername ** parameter must match the exact layer name of the layer in Geoserver, this is how the map links the two together for display._
+_ **Remember:** The **geoserverlayername** parameter must match the exact layer name of the layer in Geoserver, this is how the map links the two together for display._
 
 If required, the function definition can be found in the PostGIS database under Functions - dmis.newmaplayer
 
@@ -77,17 +77,37 @@ Call the function as below, all parameters must be entered (leave empty strings 
 
 A ready-2-go example;
 `SELECT dmis.newmaplayer('idpoor_communes','ID Poor Households (Total Poor1+Poor2)',4,'geoserver','wms','polygon','Demographics','WFP','KhmerName','KhmerGrp','KhmerCW')`
-[[/images/p9.png|PIC9]]
+
 
 ## Executing the function
 This function can be executed from whichever DBMS you like, but for ease of use, the DBManager Plugin works well with QGIS.
 
 Create a new connection to the PostGIS database.
-[[/images/p10.png|PIC10]]
 
+[[/images/p9.png|PIC9]]
 
 Then execute the call to function in the SQL window. If successful, the returned value will be the layer ID. Make sure the call is made on the dmis schema.
-[[/images/p11.png|PIC11]]
+
+[[/images/p10.png|PIC10]]
 
 You should now see the new layer in the admin console on DMIS, as well as in the map layer switcher.
 [[/images/p12.png|PIC12]]
+
+[[/images/p11.png|PIC11]]
+
+# Known Issues / Workarounds
+
+## Styles
+There can be some issues with styling, resulting in **nothing** displaying on the map, when in fact everything else is working fine. Use the 'layer preview' tab in GeoServer portal first, to ensure the data is actually up and running. It will display with a basic/generic style.
+
+The styles in GeoServer are _**case sensitive**_. If the shapefile field is lowercase, i.e. `P1P2HH `but the style is lowercase i.e. `p1p2hh `- then the style will fail! They must be the same case. Sometimes, QGIS will convert field names to lowercase when importing, so this will break it. 
+
+Somewhere in the process, the style definitions can sometimes be broken. You can try manually updating the style file in GeoServer. It is an XML sort of code.
+
+In QGIS, hit the Style button at the bottom of the Styles tab - Save as **.SLD**
+[[/images/p13.png|PIC13]]
+This can be edited in a text editor as you wish. Then, manually upload it to GeoServer
+[[/images/p14.png|PIC14]]
+
+# Sources & Further Reading
+https://pypi.python.org/pypi/pyshp
