@@ -83,12 +83,17 @@ A ready-2-go example;
 This function can be executed from whichever DBMS you like, but for ease of use, the DBManager Plugin works well with QGIS.
 
 Create a new connection to the PostGIS database.
+
 [[/images/p9.png|PIC9]]
+
+Then execute the call to function in the SQL window. If successful, the returned value will be the layer ID. Make sure the call is made on the dmis schema.
 
 [[/images/p10.png|PIC10]]
 
-Then execute the call to function in the SQL window. If successful, the returned value will be the layer ID. Make sure the call is made on the dmis schema.
 [[/images/p11.png|PIC11]]
 
 You should now see the new layer in the admin console on DMIS, as well as in the map layer switcher.
 [[/images/p12.png|PIC12]]
+
+
+# Issues / Workarounds
