@@ -9,11 +9,11 @@ This tutorial describes how to upload a new dataset (ESRI shapefile) of IDPoor d
 * Shapefile ready for publication.
 * Optional - For doing more advanced database operations - PgAdmin (PostGres Admin) - https://www.pgadmin.org/
 
-# **  Helpful Links**
+# **Helpful Links**
 **PIN GeoServer** (amazon ubuntu instance)
 http://ec2-13-250-26-33.ap-southeast-1.compute.amazonaws.com/geoserver/web/
 
-# ** Preparing Shapefile & Styling**
+# **Preparing Shapefile & Styling**
 
 * Load the Shapefile into QGIS in a new layer.
 * Decide which field you want to symbolize the layer on. (i.e. Poor1HouseHolds, Poor1Poor2Households, etc.). Select a graduated symbol type. (Note, some symbology is restricted to datatypes. i.e. Graduated Symbology can only be used on Integers/Numbers) 
