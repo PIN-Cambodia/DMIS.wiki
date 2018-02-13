@@ -9,17 +9,20 @@ This tutorial describes how to upload a new dataset (ESRI shapefile) of IDPoor d
 * Shapefile ready for publication.
 * Optional - For doing more advanced database operations - PgAdmin (PostGres Admin) - https://www.pgadmin.org/
 
+**# Helpful Links**
+**PIN GeoServer** (amazon ubuntu instance)
+http://ec2-13-250-26-33.ap-southeast-1.compute.amazonaws.com/geoserver/web/
 
 **# Preparing Shapefile & Styling**
 
 * Load the Shapefile into QGIS in a new layer.
-* Decide which field you want to symbolize the layer on. (i.e. Poor1HouseHolds, Poor1Poor2Households, etc.). These are created as ‘String’ fields – so we need to deal with this issue later, as Graduated Symbolization can’t handle strings. 
-* Some fields will be blank where no data is available. Edit these and enter the value ‘0’. (Note – may fix these issues in the script later on).
+* Decide which field you want to symbolize the layer on. (i.e. Poor1HouseHolds, Poor1Poor2Households, etc.). Select a graduated symbol type. (Note, some symbology is restricted to datatypes. i.e. Graduated Symbology can only be used on Integers/Numbers) 
+* 'No Data' values should be established, in this case, the script enters '0' when no data is present. Otherwise the risk is that some data may not be displayed at all (i.e. it doesn't fit into a classification category)
 * Right click the layer and select ‘Properties – Styles’
+![Pic1](/wiki_img/p1.png)
+[[/wiki_img/p1.png|Pic1]]
 
-**pic** 
-
-* At the top drop down, select ‘Graduated’. For the column, enter the code as below with the function ‘to_int(COLUMN_NAME)’. This converts the string fields into numbers which can be used to symbolize properly. 
+* At the top drop down, select ‘Graduated’ and choose a column to display with.
 
 **pic**
 
