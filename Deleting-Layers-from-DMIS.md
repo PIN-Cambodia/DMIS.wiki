@@ -6,8 +6,8 @@ Step 1 - Remove from PostGIS Database
 `SELECT layer_id, layer_name, map_category, layer_source, layer_type, layer_style, layer_geometry_type`
 	`FROM dmis.dmis_layers`
 * You need to perform two delete operations, in the correct order as to not throw a foreign key error.
-* ## 1 `DELETE FROM **dmis.dmis_layer_info** WHERE layer_id = <**IDHERE**>`
-* ## 2 `DELETE FROM **dmis.dmis_layer** WHERE layer_id = <**IDHERE**>`
+* **1** `DELETE FROM **dmis.dmis_layer_info** WHERE layer_id = <**IDHERE**>`
+* **2** `DELETE FROM **dmis.dmis_layer** WHERE layer_id = <**IDHERE**>`
 
 
 # Step 2 - Remove from GeoServer
