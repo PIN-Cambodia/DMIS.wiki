@@ -1,4 +1,4 @@
-Welcome to the DMIS wiki!
+Welcome to the DMIS wiki! Forked from the original thinkWare GIT.
 
                                          +------------------+
                                          |                  |
