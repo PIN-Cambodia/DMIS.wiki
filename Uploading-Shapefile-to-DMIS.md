@@ -13,7 +13,7 @@ This tutorial describes how to upload a new dataset (ESRI shapefile) of IDPoor d
 **PIN GeoServer** (amazon ubuntu instance)
 http://ec2-13-250-26-33.ap-southeast-1.compute.amazonaws.com/geoserver/web/
 
-# **Preparing Shapefile & Styling**
+# Part 1 - **Preparing Shapefile & Styling**
 
 * Load the Shapefile into QGIS in a new layer.
 * Decide which field you want to symbolize the layer on. (i.e. Poor1HouseHolds, Poor1Poor2Households, etc.). Select a graduated symbol type. (Note, some symbology is restricted to datatypes. i.e. Graduated Symbology can only be used on Integers/Numbers) 
@@ -44,4 +44,50 @@ _**Important:** Make a note the layer name – this will be entered into the dat
 
 [[/images/p7.png|PIC7]]
 
+* Now the layer is published in GeoServer. You can log into the Geoserver portal and check its working.
+* Select Layer Preview to verify it is working.
+
 [[/images/p8.png|PIC8]]
+
+
+# Part 2 - **DMIS Database**
+Following Part 1, the layer is now live in GeoServer, but the DMIS app doesn’t know about that yet. We need to add the layer to the DMIS PostGIS Database so it appears on the map interface.
+
+Two tables need to be altered. I have created a function which allows one query to update both of these and link them with the appropriate ID. _Note: There is no input for layer style as this is handled by QGIS back in Part 1._
+
+_**Remember: **The **geoserverlayername ** parameter must match the exact layer name of the layer in Geoserver, this is how the map links the two together for display._
+
+If required, the function definition can be found in the PostGIS database under Functions - dmis.newmaplayer
+
+Call the function as below, all parameters must be entered (leave empty strings if not required).
+
+`SELECT dmis.newmaplayer(`
+           `<geoserverlayername>`
+	`<engthelayername text>, `
+	`<mapcategory integer>, `
+	`<layersource text>, `
+	`<layertype text>, `
+	`<layergeometry text>, `
+	`<englayergroup text>, `
+	`<engcopywrite text>, `
+	`<kmthelayername text>, `
+	`<kmlayergroup text>, `
+	`<kmcopywrite text>`
+`)`
+
+A ready-2-go example;
+`SELECT dmis.newmaplayer('idpoor_communes','ID Poor Households (Total Poor1+Poor2)',4,'geoserver','wms','polygon','Demographics','WFP','KhmerName','KhmerGrp','KhmerCW')`
+[[/images/p9.png|PIC9]]
+
+## Executing the function
+This function can be executed from whichever DBMS you like, but for ease of use, the DBManager Plugin works well with QGIS.
+
+Create a new connection to the PostGIS database.
+[[/images/p10.png|PIC10]]
+
+
+Then execute the call to function in the SQL window. If successful, the returned value will be the layer ID. Make sure the call is made on the dmis schema.
+[[/images/p11.png|PIC11]]
+
+You should now see the new layer in the admin console on DMIS, as well as in the map layer switcher.
+[[/images/p12.png|PIC12]]
