@@ -3,10 +3,14 @@ A layer can be **overwritten** using QGIS / GeoServer, so it is not necessary to
 Step 1 - Remove from PostGIS Database
 * Connect to PostGIS DMIS Database, ideally using pgAdmin. 
 * Perform the below select, and identify the `layer_id` for the layer you wish to remove.
+
 `SELECT layer_id, layer_name, map_category, layer_source, layer_type, layer_style, layer_geometry_type`
 	`FROM dmis.dmis_layers`
+
 * You need to perform two delete operations, in the correct order as to not throw a foreign key error.
+
 * **1** `DELETE FROM **dmis.dmis_layer_info** WHERE layer_id = <**IDHERE**>`
+
 * **2** `DELETE FROM **dmis.dmis_layer** WHERE layer_id = <**IDHERE**>`
 
 
