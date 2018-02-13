@@ -21,7 +21,7 @@ http://ec2-13-250-26-33.ap-southeast-1.compute.amazonaws.com/geoserver/web/
 * Right click the layer and select ‘Properties – Styles’
 
 ![Pic1](/PIN-Cambodia/DMIS/tree/develop/wiki_img/p1.png)
-
+[[/images/p1.png|Pic1]]
 * At the top drop down, select ‘Graduated’ and choose a column to display with.
 
 **pic**
