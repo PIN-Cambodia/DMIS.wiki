@@ -9,9 +9,9 @@ A layer can be **overwritten** using QGIS / GeoServer, so it is not necessary to
 
 * You need to perform two delete operations, in the correct order as to not throw a foreign key error.
 
-* **1** `DELETE FROM **dmis.dmis_layer_info** WHERE layer_id = <IDHERE>`
+* **1** `DELETE FROM dmis.dmis_layer_info WHERE layer_id = <IDHERE>`
 
-* **2** `DELETE FROM **dmis.dmis_layer** WHERE layer_id = <IDHERE>`
+* **2** `DELETE FROM dmis.dmis_layer WHERE layer_id = <IDHERE>`
 
 
 # Step 2 - Remove from GeoServer
