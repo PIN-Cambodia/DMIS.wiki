@@ -20,7 +20,7 @@ http://ec2-13-250-26-33.ap-southeast-1.compute.amazonaws.com/geoserver/web/
 * 'No Data' values should be established, in this case, the script enters '0' when no data is present. Otherwise the risk is that some data may not be displayed at all (i.e. it doesn't fit into a classification category)
 * Right click the layer and select ‘Properties – Styles’
 
-![Pic1](PIN-Cambodia/DMIS/tree/develop/wiki_img/p1.png)
+![Pic1](/PIN-Cambodia/DMIS/tree/develop/wiki_img/p1.png)
 
 * At the top drop down, select ‘Graduated’ and choose a column to display with.
 
