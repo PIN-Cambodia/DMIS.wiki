@@ -55,7 +55,7 @@ Following Part 1, the layer is now live in GeoServer, but the DMIS app doesn’t
 
 Two tables need to be altered. I have created a function which allows one query to update both of these and link them with the appropriate ID. _Note: There is no input for layer style as this is handled by QGIS back in Part 1._
 
-_**Remember: **The **geoserverlayername ** parameter must match the exact layer name of the layer in Geoserver, this is how the map links the two together for display._
+_ **Remember:** The **geoserverlayername** parameter must match the exact layer name of the layer in Geoserver, this is how the map links the two together for display._
 
 If required, the function definition can be found in the PostGIS database under Functions - dmis.newmaplayer
 
@@ -77,14 +77,15 @@ Call the function as below, all parameters must be entered (leave empty strings 
 
 A ready-2-go example;
 `SELECT dmis.newmaplayer('idpoor_communes','ID Poor Households (Total Poor1+Poor2)',4,'geoserver','wms','polygon','Demographics','WFP','KhmerName','KhmerGrp','KhmerCW')`
-[[/images/p9.png|PIC9]]
+
 
 ## Executing the function
 This function can be executed from whichever DBMS you like, but for ease of use, the DBManager Plugin works well with QGIS.
 
 Create a new connection to the PostGIS database.
-[[/images/p10.png|PIC10]]
+[[/images/p9.png|PIC9]]
 
+[[/images/p10.png|PIC10]]
 
 Then execute the call to function in the SQL window. If successful, the returned value will be the layer ID. Make sure the call is made on the dmis schema.
 [[/images/p11.png|PIC11]]
