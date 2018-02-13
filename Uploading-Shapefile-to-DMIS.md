@@ -98,11 +98,16 @@ You should now see the new layer in the admin console on DMIS, as well as in the
 # Known Issues / Workarounds
 
 ## Styles
-There can be some issues with styling, resulting in nothing displaying on the map, when in fact everything else is working fine. Use the 'layer preview' tab in GeoServer portal first, to ensure the data is actually up and running. It will display with a basic/generic style.
+There can be some issues with styling, resulting in **nothing** displaying on the map, when in fact everything else is working fine. Use the 'layer preview' tab in GeoServer portal first, to ensure the data is actually up and running. It will display with a basic/generic style.
 
 The styles in GeoServer are _**case sensitive**_. If the shapefile field is lowercase, i.e. `P1P2HH `but the style is lowercase i.e. `p1p2hh `- then the style will fail! They must be the same case. Sometimes, QGIS will convert field names to lowercase when importing, so this will break it. 
 
 Somewhere in the process, the style definitions can sometimes be broken. You can try manually updating the style file in GeoServer. It is an XML sort of code.
+
+In QGIS, hit the Style button at the bottom of the Styles tab - Save as **.SLD**
+[[/images/p13.png|PIC13]]
+This can be edited in a text editor as you wish. Then, manually upload it to GeoServer
+[[/images/p14.png|PIC14]]
 
 # Sources & Further Reading
 https://pypi.python.org/pypi/pyshp
