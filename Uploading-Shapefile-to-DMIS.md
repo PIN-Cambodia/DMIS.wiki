@@ -1,5 +1,5 @@
 # **What’s this about?**
-This tutorial describes how to upload a new dataset (ESRI shapefile) of IDPoor data to the DMIS portal. It assumes use of the IDPoor dataset _**Link to IDPoor downloader here soon**_, but the concept could be applied to any dataset.
+This tutorial describes how to upload a new dataset (ESRI shapefile) of IDPoor data to the DMIS portal. It assumes use of the IDPoor dataset (script to download data [here](https://github.com/PIN-Cambodia/IDPoorDataDownloader)) but the concept could be applied to any dataset.
 
 # **What’s required?**
 
